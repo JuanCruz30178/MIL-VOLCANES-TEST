@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://milvolcanes.netlify.app/sitemap.xml
