@@ -256,6 +256,7 @@
       var subject = "Consulta de ventas · " + (fields.empresa || fields.nombre || "Mil Volcanes");
       var bodyLines = [
         "Nombre: " + fields.nombre,
+        "Email: " + fields.email,
         "Empresa: " + fields.empresa,
         "País: " + fields.pais,
         "Interés: " + fields.interes,
@@ -274,6 +275,7 @@
       var fields = {
         "form-name": "ventas",
         nombre: (form.elements.nombre && form.elements.nombre.value || "").trim(),
+        email: (form.elements.email && form.elements.email.value || "").trim(),
         empresa: (form.elements.empresa && form.elements.empresa.value || "").trim(),
         pais: (form.elements.pais && form.elements.pais.value || "").trim(),
         interes: (form.elements.interes && form.elements.interes.value || "").trim(),
