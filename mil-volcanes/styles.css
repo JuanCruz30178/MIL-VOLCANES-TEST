@@ -818,15 +818,15 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.05; font-family: var(--serif
 .line-head-dark .line-badge { border-color: rgba(246,240,228,.28); color: rgba(246,240,228,.85); }
 .line-head-golden {
   position: relative; padding: 2.2rem; border-radius: 6px; overflow: hidden;
-  background: linear-gradient(100deg, rgba(40,30,15,.82) 20%, rgba(40,30,15,.55)), url("assets/img/grass-macro.webp") center 40% / cover;
+  background: linear-gradient(100deg, rgba(20,30,20,.72) 25%, rgba(20,30,20,.3)), url("assets/img/vineyard-snow.webp") center 55% / cover;
   border: 1px solid var(--line-soft);
 }
 .line-head-golden h3 {
   color: #F6F0E4;
-  text-shadow: 0 2px 12px rgba(0,0,0,.5);
+  text-shadow: 0 2px 12px rgba(0,0,0,.6);
 }
-.line-head-golden .line-head-copy { color: rgba(246,240,228,.78); }
-.line-head-golden .line-badge { border-color: rgba(246,240,228,.28); color: rgba(246,240,228,.9); }
+.line-head-golden .line-head-copy { color: rgba(246,240,228,.85); }
+.line-head-golden .line-badge { border-color: rgba(246,240,228,.35); color: rgba(246,240,228,.95); }
 .line-head-copy { max-width: 46ch; font-size: .92rem; color: var(--cream-3); }
 .line-badge {
   display: inline-flex; align-items: center; gap: .5rem;
