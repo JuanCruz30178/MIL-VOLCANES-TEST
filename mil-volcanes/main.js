@@ -86,7 +86,7 @@
         var subject = "Comprobante de pago — Pedido Mil Volcanes";
         var body = "Hola! Les escribo para enviar el comprobante de mi compra realizada a través de Mercado Pago.\n\n(Adjuntar el comprobante o captura de pantalla del pago a este email.)";
         if (shippingIsComplete(ship)) body += "\n\nDatos de envío:\n" + formatShipping(ship);
-        var email = (data.contact && data.contact.email) || "info@milvolcanes.net";
+        var email = (data.contact && data.contact.email) || "milvolcanes@gmail.com";
         sendBtn.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       }
       modal.hidden = false;
@@ -265,7 +265,7 @@
         "",
         mensaje
       ];
-      var mailto = "mailto:" + encodeURIComponent(contact.email || "info@milvolcanes.net") +
+      var mailto = "mailto:" + encodeURIComponent(contact.email || "milvolcanes@gmail.com") +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(bodyLines.join("\n"));
 
