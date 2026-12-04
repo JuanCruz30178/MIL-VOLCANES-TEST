@@ -246,35 +246,63 @@
     if (!form) return;
     var contact = data.contact || {};
 
+    function encodeFormData(fields) {
+      return Object.keys(fields).map(function (key) {
+        return encodeURIComponent(key) + "=" + encodeURIComponent(fields[key]);
+      }).join("&");
+    }
+
+    function buildMailto(fields) {
+      var subject = "Consulta de ventas · " + (fields.empresa || fields.nombre || "Mil Volcanes");
+      var bodyLines = [
+        "Nombre: " + fields.nombre,
+        "Empresa: " + fields.empresa,
+        "País: " + fields.pais,
+        "Interés: " + fields.interes,
+        "",
+        fields.mensaje
+      ];
+      return "mailto:" + encodeURIComponent(contact.email || "milvolcanes@gmail.com") +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(bodyLines.join("\n"));
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
 
-      var name = (form.elements.nombre && form.elements.nombre.value || "").trim();
-      var empresa = (form.elements.empresa && form.elements.empresa.value || "").trim();
-      var pais = (form.elements.pais && form.elements.pais.value || "").trim();
-      var interes = (form.elements.interes && form.elements.interes.value || "").trim();
-      var mensaje = (form.elements.mensaje && form.elements.mensaje.value || "").trim();
+      var fields = {
+        "form-name": "ventas",
+        nombre: (form.elements.nombre && form.elements.nombre.value || "").trim(),
+        empresa: (form.elements.empresa && form.elements.empresa.value || "").trim(),
+        pais: (form.elements.pais && form.elements.pais.value || "").trim(),
+        interes: (form.elements.interes && form.elements.interes.value || "").trim(),
+        mensaje: (form.elements.mensaje && form.elements.mensaje.value || "").trim()
+      };
 
-      var subject = "Consulta de ventas · " + (empresa || name || "Mil Volcanes");
-      var bodyLines = [
-        "Nombre: " + name,
-        "Empresa: " + empresa,
-        "País: " + pais,
-        "Interés: " + interes,
-        "",
-        mensaje
-      ];
-      var mailto = "mailto:" + encodeURIComponent(contact.email || "milvolcanes@gmail.com") +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(bodyLines.join("\n"));
+      var submitBtn = form.querySelector('[type="submit"]');
+      var restingLabel = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) submitBtn.disabled = true;
 
-      window.location.href = mailto;
-
-      if (success) {
-        form.hidden = true;
-        success.classList.add("is-visible");
-      }
+      // Submitted straight to Netlify Forms (no mail client needed on the
+      // visitor's end — that was the problem with the old mailto-only
+      // version: nothing visibly happens if they don't have one set up).
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encodeFormData(fields)
+      })
+        .then(function () {
+          if (success) { form.hidden = true; success.classList.add("is-visible"); }
+        })
+        .catch(function () {
+          // Last-resort fallback if the request itself couldn't go out.
+          window.location.href = buildMailto(fields);
+          if (success) { form.hidden = true; success.classList.add("is-visible"); }
+        })
+        .then(function () {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = restingLabel; }
+        });
     });
   }
 
