@@ -818,7 +818,7 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.05; font-family: var(--serif
   border: 1px solid var(--line-soft);
 }
 .line-head-golden h3 {
-  color: #E8B972;
+  color: #F6F0E4;
   text-shadow: 0 2px 12px rgba(0,0,0,.5);
 }
 .line-head-golden .line-head-copy { color: rgba(246,240,228,.78); }
