@@ -557,6 +557,10 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.05; font-family: var(--serif
 .wine-card-case-badge::before { content: ""; width: 14px; height: 1px; background: var(--gold); }
 .wine-card-price-wrap { display: flex; flex-direction: column; }
 .wine-card-unit-price { font-size: .72rem; color: var(--cream-3); margin-top: .2rem; }
+@media (min-width: 720px) {
+  .wine-card-price { font-size: 1.7rem; }
+  .wine-card-unit-price { font-size: .86rem; }
+}
 
 /* --- Language switcher --- */
 .lang-switch { display: inline-flex; align-items: center; gap: .25rem; margin-right: .3rem; }
