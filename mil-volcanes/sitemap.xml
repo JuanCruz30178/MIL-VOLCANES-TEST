@@ -1,13 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://milvolcanes.netlify.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://milvolcanes.netlify.app/assets/img/hero-vineyard.webp</image:loc>
+      <image:title>Mil Volcanes — viñedo en Mendoza, Argentina</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://milvolcanes.netlify.app/payunia.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://milvolcanes.netlify.app/assets/video/payunia-hero-poster.webp</image:loc>
+      <image:title>La Payunia, Malargüe — Reserva Natural</image:title>
+    </image:image>
   </url>
 </urlset>
