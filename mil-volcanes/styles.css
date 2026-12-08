@@ -206,18 +206,11 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.05; font-family: var(--serif
   --nav-ink-soft: var(--cream-2);
   --nav-line: var(--line);
 }
-/* The nav links + CTA are centered as one group between two
-   equal-width flex spacers, so they land on the true center of the
-   bar regardless of the brand mark's or the cart/burger's width. */
+/* No logo mark in the bar — the nav links + CTA are centered as one
+   group between two equal-width flex spacers, so they land on the
+   true center of the bar regardless of the cart/burger's width. */
 .nav-inner { display: flex; align-items: center; width: 100%; }
-.nav-spacer, .nav-end { flex: 1 1 0; display: flex; align-items: center; }
-.nav-brand { display: flex; align-items: center; height: 100%; }
-.nav-brand-img {
-  height: 38px; width: auto; display: block;
-  background: rgba(246,240,228,.94);
-  border-radius: 8px;
-  padding: .3rem .6rem;
-}
+.nav-spacer, .nav-end { flex: 1 1 0; }
 .nav-end { display: flex; align-items: center; justify-content: flex-end; gap: .9rem; }
 .nav-center { display: flex; align-items: center; justify-content: center; gap: 2.1rem; }
 .nav-links { display: none; align-items: center; gap: 2.1rem; }
