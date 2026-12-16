@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://milvolcanes.netlify.app/sitemap.xml
+Sitemap: https://milvolcaneswines.netlify.app/sitemap.xml
