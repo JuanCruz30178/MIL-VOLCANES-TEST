@@ -6,7 +6,7 @@
     founded: 2018,
     tagline: "Vinos de altura nacidos en la Reserva Natural La Payunia.",
     contact: {
-      email: "milvolcanes@gmail.com",
+      email: "info@milvolcanes.net",
       instagram: "@milvolcanes.wines",
       instagramUrl: "https://instagram.com/milvolcanes.wines",
       website: "www.milvolcanes.net",
