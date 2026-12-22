@@ -600,7 +600,8 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.05; font-family: var(--serif
   to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 480px) {
-  .promo-badge { left: .9rem; bottom: 3.6rem; font-size: .78rem; padding: .95rem 1.1rem .95rem 1.3rem; }
+  .promo-badge { left: .9rem; bottom: .9rem; font-size: .64rem; gap: .6rem; padding: .7rem .8rem .7rem 1rem; }
+  .promo-badge-close { width: 20px; height: 20px; font-size: .72rem; }
 }
 
 /* --- Splash --- */
