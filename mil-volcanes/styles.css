@@ -601,7 +601,7 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.05; font-family: var(--serif
 }
 @media (max-width: 480px) {
   .promo-badge {
-    left: .7rem; bottom: .85rem; max-width: 34vw;
+    left: .7rem; bottom: 1.25rem; max-width: 34vw;
     font-size: .46rem; gap: .3rem; padding: .4rem .5rem .4rem .65rem;
     white-space: normal; line-height: 1.2;
   }
