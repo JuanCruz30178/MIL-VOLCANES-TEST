@@ -17,5 +17,10 @@ module.exports = [
   // Internal test coupon for the OCA shipment integration — 99% off so the
   // Mercado Pago charge still goes through normally (a $0 charge would be
   // rejected). Deactivate or delete once the OCA test is confirmed working.
-  { code: "TESTOCA99", percentOff: 99, label: "Prueba OCA", active: true, expiresAt: null, maxUses: 10 }
+  { code: "TESTOCA99", percentOff: 99, label: "Prueba OCA", active: true, expiresAt: null, maxUses: 10 },
+
+  // Internal test coupon for verifying the first-purchase discount only
+  // applies once (Netlify Blobs buyer tracking). Deactivate or delete once
+  // confirmed working.
+  { code: "TESTFIRST99", percentOff: 99, label: "Prueba descuento", active: true, expiresAt: null, maxUses: 3 }
 ];
